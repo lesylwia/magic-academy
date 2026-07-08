@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magic Academy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="fog"></div>
+
+  <main class="app">
+    <section class="screen card" id="introScreen">
+      <div class="owl">🦉</div>
+      <h1>Magic Academy</h1>
+      <p>Baykuş sana mühürlü bir kabul mektubu getirdi.</p>
+      <button onclick="openLetter()">Mektubu Aç</button>
+    </section>
+
+    <section class="screen card hidden" id="nameScreen">
+      <h1>📜 Kabul Mektubu</h1>
+      <p>Sayın büyücü adayı, akademi kuruluna sunulmak üzere adını yaz.</p>
+      <input id="nameInput" placeholder="Adını yaz..." />
+      <button onclick="goToWand()">Devam Et</button>
+    </section>
+
+    <section class="screen card hidden" id="wandScreen">
+      <h1>🪄 Asanı Seç</h1>
+      <p>Her asa sahibini kendisi seçer.</p>
+      <div class="grid" id="wandOptions"></div>
+    </section>
+<section class="screen card hidden" id="gameScreen">
+  <h1>🔮 Ruh Enerjisi Testi</h1>
+  <p>10 saniye içinde parlayan kürelere tıkla. Karanlık küreler puan düşürür.</p>
+
+  <div class="game-info">
+    <span>Skor: <b id="gameScore">0</b></span>
+    <span>Süre: <b id="gameTime">10</b></span>
+  </div>
+
+  <div id="orbArea"></div>
+
+  <button onclick="startMiniGame()">Oyunu Başlat</button>
+</section>
+    <section class="screen card hidden" id="quizScreen">
+      <div class="progress"><div id="progressBar"></div></div>
+      <h2 id="questionText"></h2>
+      <div id="options"></div>
+    </section>
+
+    <section class="screen card hidden" id="sortingScreen">
+      <div class="hat">🎩</div>
+      <h1>Seçici Şapka Düşünüyor...</h1>
+      <p id="sortingText">Hmm...</p>
+    </section>
+
+    <section class="screen card hidden" id="resultScreen">
+      <h1 id="resultTitle"></h1>
+      <p id="resultText"></p>
+
+      <div class="id-card" id="resultCard">
+        <h3>⚜️ MAGIC ACADEMY ID ⚜️</h3>
+        <p><b>Ad:</b> <span id="finalName"></span></p>
+        <p><b>Bölüm:</b> <span id="finalDepartment"></span></p>
+        <p><b>Ünvan:</b> <span id="finalRank"></span></p>
+        <p><b>Asa:</b> <span id="finalWand"></span></p>
+        <p><b>Yaratık:</b> <span id="finalCreature"></span></p>
+
+        <div class="stat"><span>Büyü Gücü</span><div><i id="magicBar"></i></div><b id="magicPower"></b></div>
+        <div class="stat"><span>Karanlık Enerji</span><div><i id="darkBar"></i></div><b id="darkPower"></b></div>
+        <div class="stat"><span>Bilgelik</span><div><i id="wisdomBar"></i></div><b id="wisdomPower"></b></div>
+
+        <p class="rarity" id="rarity"></p>
+      </div>
+
+      <div class="extra">
+        <h3>🔮 Günlük Kehanet</h3>
+        <p id="fortuneText"></p>
+        <h3>📌 Kurulun Gizli Notu</h3>
+        <p id="councilText"></p>
+      </div>
+
+      <button onclick="copyResult()">Sonucu Kopyala 📋</button>
+      <button onclick="location.reload()">Tekrar Dene</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
